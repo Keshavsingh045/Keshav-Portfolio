@@ -1,18 +1,16 @@
-import React, { useRef, useState, useEffect, useCallback } from 'react';
+import { useRef, useState, useEffect, useCallback, useMemo } from 'react';
 import ForceGraph2D from 'react-force-graph-2d';
 import { skills, projects, experience } from '../data';
 import TiltCard from './TiltCard';
 
 export default function KnowledgeGraph() {
   const fgRef = useRef();
-  const [graphData, setGraphData] = useState({ nodes: [], links: [] });
   const [hoverNode, setHoverNode] = useState(null);
-  const [dimensions, setDimensions] = useState({ width: 800, height: 600 });
+  const [dimensions, setDimensions] = useState({ width: 800, height: 500 });
   const [isMobile, setIsMobile] = useState(false);
   const containerRef = useRef(null);
 
-  useEffect(() => {
-    // Generate Graph Data
+  const graphData = useMemo(() => {
     const nodes = [];
     const links = [];
     const nodeMap = new Set();
@@ -24,40 +22,35 @@ export default function KnowledgeGraph() {
       }
     };
 
-    // Root Node
     addNode('Keshav', 'root', 20, 'Keshav Kundan');
 
-    // 1. Add All Skills
     const allSkills = [...skills.hard, ...skills.soft];
-    allSkills.forEach(skill => {
+    allSkills.forEach((skill) => {
       addNode(skill, 'skill', 5);
       links.push({ source: 'Keshav', target: skill, value: 1 });
     });
 
-    // 2. Add Projects & Connect to Skills
-    projects.forEach(proj => {
+    projects.forEach((proj) => {
       addNode(proj.title, 'project', 12);
       links.push({ source: 'Keshav', target: proj.title, value: 2 });
-      proj.tech.forEach(tech => {
-        // Find best match in skills (or add if new)
-        const techMatch = allSkills.find(s => s.toLowerCase() === tech.toLowerCase()) || tech;
+      proj.tech.forEach((tech) => {
+        const techMatch = allSkills.find((s) => s.toLowerCase() === tech.toLowerCase()) || tech;
         addNode(techMatch, 'skill', 5);
         links.push({ source: proj.title, target: techMatch, value: 3 });
       });
     });
 
-    // 3. Add Experience & Connect to Skills
-    experience.forEach(exp => {
+    experience.forEach((exp) => {
       addNode(exp.role, 'experience', 10, exp.company);
       links.push({ source: 'Keshav', target: exp.role, value: 2 });
-      exp.tech.forEach(tech => {
-        const techMatch = allSkills.find(s => s.toLowerCase() === tech.toLowerCase()) || tech;
+      exp.tech.forEach((tech) => {
+        const techMatch = allSkills.find((s) => s.toLowerCase() === tech.toLowerCase()) || tech;
         addNode(techMatch, 'skill', 5);
         links.push({ source: exp.role, target: techMatch, value: 3 });
       });
     });
 
-    setGraphData({ nodes, links });
+    return { nodes, links };
   }, []);
 
   // Responsive Canvas Size
@@ -99,20 +92,20 @@ export default function KnowledgeGraph() {
     <TiltCard className="w-full">
       <div 
         ref={containerRef} 
-        className="glass-panel w-full h-[500px] rounded-2xl overflow-hidden relative border border-slate-700/50 shadow-[0_0_30px_rgba(59,130,246,0.15)]"
+        className="glass-panel w-full h-[500px] rounded-2xl overflow-hidden relative border border-sky-400/25"
       >
         <div className="absolute top-4 left-6 z-10 pointer-events-none">
-          <h3 className="text-xl font-black text-white tracking-tight flex items-center gap-2">
-            <span className="w-3 h-3 rounded-full bg-blue-500 animate-pulse"></span>
-            Knowledge Graph
+          <h3 className="text-xl font-bold text-white tracking-tight flex items-center gap-2 font-display">
+            <span className="w-2.5 h-2.5 rounded-full bg-sky-400 animate-pulse"></span>
+            Skill & Project Neural Graph
           </h3>
-          <p className="text-sm text-slate-400 font-medium">Drag, Zoom & Hover to explore the network.</p>
+          <p className="text-xs text-slate-400 font-medium">Drag, Zoom & Hover to explore connections.</p>
         </div>
 
-        <div className="absolute top-4 right-6 z-10 pointer-events-none flex gap-4 text-xs font-bold">
-          <div className="flex items-center gap-1 text-slate-300"><span className="w-3 h-3 rounded-full bg-blue-500"></span> Skills</div>
-          <div className="flex items-center gap-1 text-slate-300"><span className="w-3 h-3 rounded-full bg-purple-500"></span> Projects</div>
-          <div className="flex items-center gap-1 text-slate-300"><span className="w-3 h-3 rounded-full bg-yellow-500"></span> Experience</div>
+        <div className="absolute top-4 right-6 z-10 pointer-events-none flex gap-4 text-xs font-semibold">
+          <div className="flex items-center gap-1.5 text-slate-300"><span className="w-2.5 h-2.5 rounded-full bg-sky-400"></span> Skills</div>
+          <div className="flex items-center gap-1.5 text-slate-300"><span className="w-2.5 h-2.5 rounded-full bg-indigo-400"></span> Projects</div>
+          <div className="flex items-center gap-1.5 text-slate-300"><span className="w-2.5 h-2.5 rounded-full bg-emerald-400"></span> Experience</div>
         </div>
 
         {graphData.nodes.length > 0 && (
@@ -129,26 +122,26 @@ export default function KnowledgeGraph() {
               if (hoverNode) {
                 if (node.id === hoverNode.id) return '#ffffff';
                 if (hoverNeighbors.has(node.id)) {
-                   if (node.group === 'skill') return '#60a5fa'; // blue
-                   if (node.group === 'project') return '#a855f7'; // purple
-                   if (node.group === 'experience') return '#eab308'; // yellow
+                   if (node.group === 'skill') return '#38bdf8';
+                   if (node.group === 'project') return '#818cf8';
+                   if (node.group === 'experience') return '#34d399';
                    return '#ffffff';
                 }
-                return '#1e293b'; // dimmed
+                return '#1e293b';
               }
               if (node.group === 'root') return '#ffffff';
-              if (node.group === 'project') return '#a855f7';
-              if (node.group === 'experience') return '#eab308';
-              return '#3b82f6'; // default skill
+              if (node.group === 'project') return '#818cf8';
+              if (node.group === 'experience') return '#34d399';
+              return '#38bdf8';
             }}
             linkColor={(link) => {
               const srcId = typeof link.source === 'object' ? link.source.id : link.source;
               const tgtId = typeof link.target === 'object' ? link.target.id : link.target;
               if (hoverNode) {
-                if (srcId === hoverNode.id || tgtId === hoverNode.id) return 'rgba(96, 165, 250, 0.8)';
-                return 'rgba(30, 41, 59, 0.2)'; // dimmed
+                if (srcId === hoverNode.id || tgtId === hoverNode.id) return 'rgba(56, 189, 248, 0.85)';
+                return 'rgba(30, 41, 59, 0.25)';
               }
-              return 'rgba(59, 130, 246, 0.2)'; // default line
+              return 'rgba(56, 189, 248, 0.22)';
             }}
             linkWidth={(link) => {
               const srcId = typeof link.source === 'object' ? link.source.id : link.source;
@@ -161,8 +154,6 @@ export default function KnowledgeGraph() {
               const label = node.name;
               const fontSize = node.val / 2;
               ctx.font = `${fontSize}px Inter, sans-serif`;
-              const textWidth = ctx.measureText(label).width;
-              const bckgDimensions = [textWidth, fontSize].map(n => n + fontSize * 0.4);
 
               // Background Circle
               ctx.beginPath();
@@ -188,7 +179,7 @@ export default function KnowledgeGraph() {
               if (globalScale > 1.5 || node.val > 8 || isHovered) {
                 ctx.textAlign = 'center';
                 ctx.textBaseline = 'middle';
-                ctx.fillStyle = (hoverNode && !isHovered) ? '#475569' : '#e2e8f0';
+                ctx.fillStyle = (hoverNode && !isHovered) ? '#475569' : '#f8fafc';
                 
                 // Position text below bubble
                 ctx.fillText(label, node.x, node.y + node.val + fontSize);

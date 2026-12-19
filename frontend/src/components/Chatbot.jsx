@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { MessageSquare, X, Send, Bot, User, Loader2 } from 'lucide-react';
 
@@ -42,7 +42,7 @@ export default function Chatbot() {
       } else {
         setMessages(prev => [...prev, { text: "Sorry, I am having trouble connecting right now. Please try again later.", sender: 'bot' }]);
       }
-    } catch (error) {
+    } catch {
       setMessages(prev => [...prev, { text: "Network error. Please try again.", sender: 'bot' }]);
     } finally {
       setIsLoading(false);
@@ -58,18 +58,18 @@ export default function Chatbot() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.9 }}
             transition={{ type: "spring", stiffness: 300, damping: 25 }}
-            className="absolute bottom-20 right-0 w-[350px] h-[500px] max-w-[calc(100vw-3rem)] glass-panel border border-blue-500/30 shadow-[0_0_40px_rgba(59,130,246,0.2)] rounded-2xl flex flex-col overflow-hidden bg-slate-950/95 backdrop-blur-2xl"
+            className="absolute bottom-20 right-0 w-[350px] h-[500px] max-w-[calc(100vw-3rem)] glass-panel border border-sky-400/35 shadow-[0_24px_60px_rgba(0,0,0,0.75)] rounded-2xl flex flex-col overflow-hidden bg-[#060b16]/95 backdrop-blur-2xl"
           >
             {/* Header */}
-            <div className="bg-gradient-to-r from-blue-600 to-purple-600 p-4 flex justify-between items-center text-white shadow-md">
+            <div className="bg-gradient-to-r from-sky-600 via-blue-600 to-indigo-600 p-4 flex justify-between items-center text-white shadow-md">
               <div className="flex items-center gap-2">
-                <Bot size={24} />
+                <Bot size={22} />
                 <div>
                   <h3 className="font-bold text-sm leading-tight">HireKeshav AI</h3>
-                  <p className="text-[10px] text-blue-100">Ask about my skills & resume</p>
+                  <p className="text-[10px] text-sky-100">Ask about my skills & resume</p>
                 </div>
               </div>
-              <button onClick={() => setIsOpen(false)} className="text-white hover:bg-white/20 p-1 rounded-md transition-colors">
+              <button onClick={() => setIsOpen(false)} className="text-white hover:bg-white/15 p-1 rounded-md transition-colors">
                 <X size={20} />
               </button>
             </div>
@@ -84,10 +84,10 @@ export default function Chatbot() {
                   className={`flex ${msg.sender === 'user' ? 'justify-end' : 'justify-start'}`}
                 >
                   <div className={`flex gap-2 max-w-[85%] ${msg.sender === 'user' ? 'flex-row-reverse' : 'flex-row'}`}>
-                    <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${msg.sender === 'user' ? 'bg-blue-600' : 'bg-slate-800 border border-slate-700'}`}>
-                      {msg.sender === 'user' ? <User size={16} className="text-white"/> : <Bot size={16} className="text-blue-400"/>}
+                    <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${msg.sender === 'user' ? 'bg-sky-500' : 'bg-[#0b1326] border border-sky-400/30'}`}>
+                      {msg.sender === 'user' ? <User size={16} className="text-white"/> : <Bot size={16} className="text-sky-400"/>}
                     </div>
-                    <div className={`p-3 rounded-2xl text-sm shadow-md ${msg.sender === 'user' ? 'bg-blue-600 text-white rounded-tr-none' : 'bg-slate-800 text-slate-200 border border-slate-700 rounded-tl-none'}`}>
+                    <div className={`p-3 rounded-2xl text-sm shadow-md whitespace-pre-line ${msg.sender === 'user' ? 'bg-sky-500 text-slate-950 font-medium rounded-tr-none' : 'bg-[#0b1326] text-slate-200 border border-sky-400/20 rounded-tl-none'}`}>
                       {msg.text}
                     </div>
                   </div>
@@ -96,11 +96,11 @@ export default function Chatbot() {
               {isLoading && (
                 <div className="flex justify-start">
                   <div className="flex gap-2 max-w-[85%]">
-                    <div className="w-8 h-8 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center shrink-0">
-                      <Bot size={16} className="text-blue-400"/>
+                    <div className="w-8 h-8 rounded-full bg-[#0b1326] border border-sky-400/30 flex items-center justify-center shrink-0">
+                      <Bot size={16} className="text-sky-400"/>
                     </div>
-                    <div className="p-3 rounded-2xl text-sm bg-slate-800 text-slate-400 border border-slate-700 rounded-tl-none flex items-center gap-2">
-                      <Loader2 size={16} className="animate-spin" /> Thinking...
+                    <div className="p-3 rounded-2xl text-sm bg-[#0b1326] text-slate-400 border border-sky-400/20 rounded-tl-none flex items-center gap-2">
+                      <Loader2 size={16} className="animate-spin text-sky-400" /> Thinking...
                     </div>
                   </div>
                 </div>
@@ -109,19 +109,19 @@ export default function Chatbot() {
             </div>
 
             {/* Input Area */}
-            <form onSubmit={handleSend} className="p-3 bg-slate-900 border-t border-slate-800 flex gap-2">
+            <form onSubmit={handleSend} className="p-3 bg-[#050914] border-t border-sky-400/20 flex gap-2">
               <input
                 type="text"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="Ask something..."
-                className="flex-1 bg-slate-800 border border-slate-700 rounded-xl px-4 py-2 text-sm text-slate-200 focus:outline-none focus:border-blue-500 transition-colors"
+                className="flex-1 bg-[#0b1326] border border-sky-400/25 rounded-xl px-4 py-2 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-sky-400 transition-colors"
                 disabled={isLoading}
               />
               <button
                 type="submit"
                 disabled={isLoading || !input.trim()}
-                className="bg-blue-600 hover:bg-blue-500 disabled:bg-slate-700 disabled:text-slate-500 text-white p-2 rounded-xl transition-colors flex items-center justify-center"
+                className="bg-sky-500 hover:bg-sky-400 disabled:bg-slate-800 disabled:text-slate-600 text-slate-950 p-2 rounded-xl transition-colors flex items-center justify-center"
               >
                 <Send size={18} />
               </button>
@@ -132,10 +132,11 @@ export default function Chatbot() {
 
       {/* FAB Button */}
       <motion.button
-        whileHover={{ scale: 1.1 }}
-        whileTap={{ scale: 0.9 }}
+        whileHover={{ scale: 1.08 }}
+        whileTap={{ scale: 0.94 }}
         onClick={() => setIsOpen(!isOpen)}
-        className="w-14 h-14 bg-gradient-to-tr from-blue-600 to-purple-600 rounded-full flex items-center justify-center shadow-[0_0_20px_rgba(59,130,246,0.4)] text-white relative z-50 border-2 border-white/10"
+        aria-label="Open AI Portfolio Assistant"
+        className="w-14 h-14 bg-gradient-to-tr from-sky-500 to-indigo-600 rounded-full flex items-center justify-center shadow-[0_12px_32px_rgba(56,189,248,0.38)] text-white relative z-50 border border-white/20"
       >
         {isOpen ? <X size={28} /> : <MessageSquare size={28} />}
         {!isOpen && (

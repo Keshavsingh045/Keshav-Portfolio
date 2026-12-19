@@ -1,43 +1,41 @@
-import React from 'react';
 import { GitHubCalendar } from 'react-github-calendar';
 import TiltCard from './TiltCard';
 import { Activity } from 'lucide-react';
 
 export default function GithubHeatmap() {
-  // Custom theme to match the dark blue/glassmorphism vibe
   const explicitTheme = {
-    light: ['#1e293b', '#3b82f6', '#2563eb', '#1d4ed8', '#1e3a8a'],
-    dark: ['#0f172a', '#1e3a8a', '#1d4ed8', '#2563eb', '#3b82f6'],
+    light: ['#0f172a', '#1e3a8a', '#1d4ed8', '#0284c7', '#38bdf8'],
+    dark: ['#0b1224', '#172554', '#1d4ed8', '#0ea5e9', '#7dd3fc'],
   };
 
   return (
     <TiltCard>
-      <div className="glass-panel p-8 md:p-12 relative overflow-hidden group">
-        <div className="absolute top-0 right-0 w-64 h-64 bg-blue-600/10 rounded-full blur-3xl group-hover:bg-blue-500/20 transition-all duration-700"></div>
-        
+      <div className="glass-panel p-8 md:p-10 relative overflow-hidden group">
+        <div className="absolute top-0 right-0 w-64 h-64 bg-sky-500/10 rounded-full blur-3xl group-hover:bg-sky-500/15 transition-all duration-700" />
+
         <div className="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-center mb-8">
           <div>
-            <h3 className="text-3xl font-black text-white flex items-center gap-3 tracking-tight">
-              <Activity className="text-blue-500" size={32} />
+            <h3 className="font-display text-3xl font-bold text-white flex items-center gap-3 tracking-tight">
+              <Activity className="text-sky-400" size={28} />
               Open Source Activity
             </h3>
-            <p className="text-slate-400 mt-2 font-medium">Real-time GitHub Contributions</p>
+            <p className="text-slate-400 mt-1 text-sm font-medium">Real-time GitHub Contributions</p>
           </div>
-          
-          <div className="mt-4 md:mt-0 flex items-center gap-2 px-4 py-2 bg-slate-900 border border-slate-700 rounded-lg text-sm font-bold text-slate-300">
-            <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+
+          <div className="mt-4 md:mt-0 flex items-center gap-2 px-4 py-2 bg-[#0b1224]/90 border border-sky-400/25 rounded-full text-xs font-mono-tech font-medium text-sky-300">
+            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
             Live Data API
           </div>
         </div>
 
-        <div className="relative z-10 w-full overflow-x-auto pb-4 custom-scrollbar">
-          <div className="min-w-[750px] flex justify-center p-4 bg-slate-950/50 rounded-xl border border-slate-800/50">
-            <GitHubCalendar 
-              username="Keshavsingh045" 
+        <div className="relative z-10 w-full overflow-x-auto pb-2 custom-scrollbar">
+          <div className="min-w-[750px] flex justify-center p-5 bg-[#050914]/80 rounded-xl border border-sky-400/15">
+            <GitHubCalendar
+              username="Keshavsingh045"
               colorScheme="dark"
               theme={explicitTheme}
-              fontSize={14}
-              blockSize={14}
+              fontSize={13}
+              blockSize={13}
               blockMargin={6}
               hideColorLegend={false}
               hideMonthLabels={false}

@@ -1,5 +1,3 @@
-import { Code2, Database, Layout, Server, Sparkles, Terminal } from "lucide-react";
-
 export const personalDetails = {
   name: "Keshav Kundan",
   title: "Full Stack Developer | React, Node.js & Data Analysis",
@@ -17,9 +15,9 @@ export const personalDetails = {
 
 export const skills = {
   hard: [
-    "HTML/CSS", "JavaScript", "React.js", "React Native", "Node.js",
-    "Express.js", "MongoDB", "TypeScript", "Tailwind CSS",
-    "AWS", "MySQL", "MySQL / JDBC", "Data-Driven Decision Making", "Excel (Advanced)"
+    "HTML/CSS", "JavaScript", "TypeScript", "React.js", "Next.js", "React Native",
+    "Node.js", "Express.js", "MongoDB", "MySQL", "REST APIs", "Tailwind CSS",
+    "Python", "AWS", "Git / GitHub", "Tableau", "Excel (Advanced)"
   ],
   soft: [
     "Communication", "Critical thinking", "Teamwork", "Problem-Solving", "Adaptability"
@@ -44,18 +42,18 @@ export const experience = [
   },
   {
     role: "Frontend Developer Intern",
-    company: "Hexadecimal Software Pvt.Ltd",
+    company: "Hexadecimal Software Pvt. Ltd.",
     duration: "Oct 2025 - Apr 2026",
     description: [
       "Built responsive web pages using HTML, CSS, JavaScript, and React.",
       "Integrated backend APIs and ensured smooth data flow.",
       "Improved UI performance and enhanced the overall user experience."
     ],
-    tech: ["HTML/CSS", "React.js", "Node.js", "JavaScript", "Supervised Learning"]
+    tech: ["HTML/CSS", "React.js", "JavaScript", "REST APIs", "Node.js"]
   },
   {
     role: "Freelance AI Assistant",
-    company: "Outlier Ai",
+    company: "Outlier AI",
     duration: "Feb 2025 - May 2025",
     description: [
       "Worked as a freelance AI assistant, solving client problems, creating effective prompts, and delivering accurate AI-driven outputs."

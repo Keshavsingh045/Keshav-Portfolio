@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import { useRef } from 'react';
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 
 export default function TiltCard({ children, className = '' }) {
@@ -47,7 +47,7 @@ export default function TiltCard({ children, className = '' }) {
       className={`relative z-10 ${className}`}
     >
       <div 
-        className="absolute inset-0 bg-gradient-to-br from-blue-500/10 to-indigo-500/10 rounded-2xl blur-md -z-10 pointer-events-none"
+        className="absolute inset-0 bg-gradient-to-br from-sky-500/10 to-indigo-500/10 rounded-2xl blur-md -z-10 pointer-events-none"
       />
       <div className="h-full relative pointer-events-auto">
         {children}
